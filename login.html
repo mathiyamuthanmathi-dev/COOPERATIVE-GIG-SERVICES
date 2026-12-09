@@ -1,0 +1,318 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cooperative Gig Services - Login</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* UNIQUE BACKGROUND COLOUR */
+
+        body {
+            font-family: Arial, sans-serif;
+
+            background: linear-gradient(
+                135deg,
+                #141E46,
+                #4B287D,
+                #176B87
+            );
+
+            min-height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* LOGIN CONTAINER */
+
+        .container {
+            background: rgba(255, 255, 255, 0.96);
+
+            width: 400px;
+            max-width: 90%;
+
+            padding: 30px;
+            border-radius: 15px;
+
+            text-align: center;
+
+            box-shadow: 0 10px 35px rgba(0,0,0,0.35);
+        }
+
+        h1 {
+            color: #24205B;
+            font-size: 23px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .tabs button {
+            flex: 1;
+            padding: 12px;
+
+            background: #493477;
+            color: white;
+
+            border: none;
+            border-radius: 6px;
+
+            cursor: pointer;
+        }
+
+        h2 {
+            color: #29245C;
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+
+            border: 1px solid #aaa;
+            border-radius: 6px;
+
+            font-size: 15px;
+        }
+
+        input:focus {
+            outline: none;
+            border: 1px solid #493477;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 13px;
+
+            background: #29245C;
+            color: white;
+
+            border: none;
+            border-radius: 6px;
+
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #176B87;
+        }
+
+        .bottom {
+            margin-top: 20px;
+            color: #555;
+        }
+
+        a {
+            color: #493477;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        footer {
+            margin-top: 25px;
+            color: #777;
+            font-size: 12px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>COOPERATIVE GIG SERVICES</h1>
+
+    <p class="subtitle">
+        Connecting People with Trusted Local Workers
+    </p>
+
+    <div class="tabs">
+        <button onclick="showLogin()">LOGIN</button>
+        <button onclick="showRegister()">REGISTER</button>
+    </div>
+
+    <!-- LOGIN PAGE -->
+
+    <form id="loginForm">
+
+        <h2>Welcome Back!</h2>
+
+        <input type="email"
+               id="loginEmail"
+               placeholder="Enter Email"
+               required>
+
+        <input type="password"
+               id="loginPassword"
+               placeholder="Enter Password"
+               required>
+
+        <button type="submit" class="submit-btn">
+            LOGIN
+        </button>
+
+        <p class="bottom">
+            Don't have an account?
+            <a onclick="showRegister()">Register Now</a>
+        </p>
+
+    </form>
+
+    <!-- REGISTRATION PAGE -->
+
+    <form id="registerForm" style="display:none;">
+
+        <h2>Create Account</h2>
+
+        <input type="text"
+               id="name"
+               placeholder="Full Name"
+               required>
+
+        <input type="email"
+               id="email"
+               placeholder="Email Address"
+               required>
+
+        <input type="tel"
+               id="phone"
+               placeholder="Phone Number"
+               required>
+
+        <input type="password"
+               id="password"
+               placeholder="Create Password"
+               minlength="6"
+               required>
+
+        <input type="password"
+               id="confirmPassword"
+               placeholder="Confirm Password"
+               required>
+
+        <button type="submit" class="submit-btn">
+            REGISTER
+        </button>
+
+        <p class="bottom">
+            Already have an account?
+            <a onclick="showLogin()">Login Now</a>
+        </p>
+
+    </form>
+
+    <footer>
+        © 2026 Cooperative Gig Services
+    </footer>
+
+</div>
+
+<script>
+
+// SHOW LOGIN
+
+function showLogin() {
+
+    document.getElementById("loginForm").style.display = "block";
+
+    document.getElementById("registerForm").style.display = "none";
+
+}
+
+// SHOW REGISTER
+
+function showRegister() {
+
+    document.getElementById("loginForm").style.display = "none";
+
+    document.getElementById("registerForm").style.display = "block";
+
+}
+
+// REGISTRATION
+
+document.getElementById("registerForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let phone = document.getElementById("phone").value;
+    let password = document.getElementById("password").value;
+    let confirmPassword = document.getElementById("confirmPassword").value;
+
+    if (password !== confirmPassword) {
+
+        alert("Password does not match!");
+        return;
+
+    }
+
+    let user = {
+        name: name,
+        email: email,
+        phone: phone,
+        password: password
+    };
+
+    localStorage.setItem("gigUser", JSON.stringify(user));
+
+    alert("Registration Successful!");
+
+    window.location.href = "index.html";
+
+});
+
+// LOGIN
+
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    let email = document.getElementById("loginEmail").value;
+    let password = document.getElementById("loginPassword").value;
+
+    let savedUser = JSON.parse(localStorage.getItem("gigUser"));
+
+    if (savedUser &&
+        savedUser.email === email &&
+        savedUser.password === password) {
+
+        alert("Login Successful!");
+
+        window.location.href = "index.html";
+
+    }
+
+    else {
+
+        alert("Invalid Email or Password!");
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
